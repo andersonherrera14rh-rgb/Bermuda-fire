@@ -1,0 +1,8 @@
+{
+  "name": "Bermuda Fire — Battle Royale",
+  "description": "Juego Battle Royale 3D estilo Free Fire optimizado para Android y escritorio con controles táctiles, Paredes Gloo, paracaídas, zona segura y modos de juego.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

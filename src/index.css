@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0b0f17;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.font-mono-hud {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes hitmarker-pop {
+  0% {
+    transform: translate(-50%, -50%) scale(1.45);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-hitmarker {
+  animation: hitmarker-pop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes float-dmg {
+  0% {
+    transform: translate(-50%, 0) scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -44px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.animate-float-dmg {
+  animation: float-dmg 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes finisher-pop {
+  0% {
+    transform: scale(0.76);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-finisher-pop {
+  animation: finisher-pop 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes evo-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes evo-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes evo-scope-in {
+  0% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes evo-banner-in {
+  0% {
+    transform: translateX(-50%) scaleX(0.72) translateY(-6px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(-50%) scaleX(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes evo-hue-shift {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.animate-evo-spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: evo-spin-slow 24s linear infinite;
+}
+
+.animate-evo-spin-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: evo-spin-reverse 18s linear infinite;
+}
+
+.animate-evo-scope-in {
+  animation: evo-scope-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-evo-banner-in {
+  animation: evo-banner-in 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-evo-hue {
+  animation: evo-hue-shift 6.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hitmarker,
+  .animate-float-dmg,
+  .animate-finisher-pop,
+  .animate-evo-scope-in,
+  .animate-evo-banner-in {
+    animation-duration: 0.01ms !important;
+  }
+  .animate-evo-spin-slow,
+  .animate-evo-spin-reverse,
+  .animate-evo-hue {
+    animation: none !important;
+  }
+}
